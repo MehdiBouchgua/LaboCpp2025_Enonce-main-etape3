@@ -43,7 +43,24 @@ Model::Model(const Model &mod)
 Model::~Model()
 {
     cout << ">>> Model = Destructeur par defaut <<<" << endl;
-    if (name) delete[] name; // Libère la mémoire si elle a été allouée
+    if (name)
+        delete [] name;
+    name = NULL;
+}
+
+// ----------- OPERTEUR D'AFFECTATION -----------/
+
+Model& Model::operator=(const Model& other)
+{
+    if(this == &other) return *this;
+
+    //Utiliser SetName pour liberation préalable si nécessaire
+    setName(other.getName());
+    setPower(other.getPower());
+    setEngine(other.getEngine());
+    setBasePrice(other.getBasePrice());
+
+    return *this;
 }
 
 /* ------------------SETTER------------------------ */
@@ -51,9 +68,12 @@ Model::~Model()
 // Définit un nouveau nom
 void Model::setName(const char*n)
 {
-    if(n == NULL) return;                // Si paramètre vide -> rien à faire
-    if(name == n) return;                // Si c’est la même adresse -> rien à faire
-    if(name) delete [] name;             // Libère l’ancien nom si déjà alloué
+    if(!n) return;            // Libère l’ancien nom si déjà alloué
+    
+    if(name){
+        delete[] name;
+        name = NULL;
+    }
     name = new char[strlen(n)+1];        // Alloue un tableau de char (+1 pour '\0')
     strcpy(name,n);                      // Copie la chaîne
 }
@@ -123,44 +143,56 @@ void Model :: display() const
     case Engine::Petrol:   cout << "essence, ";    break;
     case Engine::Diesel:   cout << "diesel, ";     break;
     case Engine::Electric: cout << "electrique, "; break;
+    case Engine::Hybrid:  cout << "hybrid, ";    break;
     }
 
     cout << basePrice << " euros)" << endl; // Affiche le prix
 }
 
 
-
-ostream& operator<<(ostream& s, const Model& m)
+// Operator << 
+std::ostream& operator<<(std::ostream& os, const Model& m)
 {
-    s << m.getName() << " ("
-      << m.getPower() << " Ch, "
-      << (m.getEngine() == Engine::Petrol ? "essence" : "diesel")
-      << ", " << m.getBasePrice() << " euros)";
-    return s;
+    os << "Model: " << (m.getName() ? m.getName() : "pas de nom")
+       << " (" << m.getPower() << " Ch, ";
+
+    switch(m.getEngine())
+    {
+        case Petrol:   os << "essence, "; break;
+        case Diesel:   os << "diesel, "; break;
+        case Electric: os << "electrique, "; break;
+        case Hybrid:   os << "hybrid, "; break;
+    }
+
+    os << m.getBasePrice() << " euros)";
+    return os;
 }
 
-istream& operator>>(istream& s, Model& m)
+// Operator >>
+std::istream& operator>>(std::istream& is, Model& m)
 {
-    std::string nom;
-    int puissance;
-    int moteur;
-    float prix;
+    char buffer[200];
+    int power;
+    int engineInt;
+    float price;
 
     cout << "Nom du modele : ";
-    getline(s, nom);
+    is >> buffer;
+
     cout << "Puissance : ";
-    s >> puissance;
-    cout << "Type moteur (0 = essence, 1 = diesel) : ";
-    s >> moteur;
-    cout << "Prix : ";
-    s >> prix;
-    s.ignore();
+    is >> power;
 
-    m.setName(nom);
-    m.setPower(puissance);
-    m.setEngine((Engine)moteur);
-    m.setBasePrice(prix);
+    cout << "Type moteur (0=Petrol, 1=Diesel, 2=Electric, 3=Hybrid) : ";
+    is >> engineInt;
 
-    return s;
+    cout << "Prix de base : ";
+    is >> price;
+
+    m.setName(buffer);
+    m.setPower(power);
+    m.setEngine((Engine)engineInt);
+    m.setBasePrice(price);
+
+    return is;
 }
 

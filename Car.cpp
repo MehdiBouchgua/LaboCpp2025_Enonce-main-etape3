@@ -6,15 +6,14 @@
 #include <iostream>
 
 using namespace std;
-using namespace carconfig;
+namespace carconfig{
 
 // Constructeur par défaut
 
 Car::Car() {
 	cout << ">>> Car = constructeur par defaut" << endl;
 	name = "Projet_sans_nom"; //
-	Model mod; //model par defaut
-	setModel(mod); // assignation de ce modele a la voiture a l'aide du setter
+	setModel(model); // assignation de ce modele a la voiture a l'aide du setter
 	for(int i=0;i<5;i++)
 	{
 		options[i] = nullptr;
@@ -39,8 +38,9 @@ Car::Car(const string &n,const Model &mod) {
 Car::Car(const Car &c) {
 	cout << ">>> Car : Constructeur de copie <<<" << endl;
 	//passage en ref de l'objet c const pour eviter une copie inutile
-	name = c.name;
-	model = c.model; //La copie automatique est safe car string
+	setName(c.getName());
+	setModel(c.getModel()); //La copie automatique est safe car string
+
 	for(int i=0;i<5;i++)
 	{
 		if(c.options[i])
@@ -63,8 +63,12 @@ Car::~Car()
 	// Rien a désallouer car pas de pointeur ni de mémoire dynamique -> destructeur de "Model" appelé auto
 	for(int i=0;i<5;i++)
 	{
-		delete options[i];
-		options[i] = nullptr;
+		if(options[i] != nullptr)
+		{
+			delete options[i];
+			options[i] = nullptr;
+		}
+		
 	}
 }
 
@@ -161,12 +165,13 @@ void Car::display() const
 	cout << "Prix total : " << getPrice() << " € " << endl;
 }
 
+///// -------- Operator = -------------/////
 Car& Car::operator=(const Car& c)
 {
-	if(this != &c)
+	if(this == &c) return *this;
 	{
-		name = c.name;
-		model = c.model;
+		setName(c.getName());
+		setModel(c.getModel());
 
 		//Nettoyage ancienne options
 		for(int i=0; i<5; i++)
@@ -191,86 +196,86 @@ Car& Car::operator=(const Car& c)
 	return *this;
 }
 
-
-//Operator + membre
-Car Car::operator+(const Option& o) const
+///// ------- Opertaor + (car + option) ---------- ////
+Car Car::operator+(const Option& opt) const
 {
 	Car copie(*this);
-	copie.addOption(o);
+	copie.addOption(opt);
 	return copie;
 }
-
-
-
-// Operator + friend, op + car
-Car operator+(const Option& o, const Car& c)
+///// ------- Opertaor + (option + car) ---------- ////
+Car operator+(const Option& opt, const Car& c)
 {
 	Car copie(c);
-	copie.addOption(o);
+	copie.addOption(opt);
 	return copie;
 }
-
-//Operator - (option)
-Car Car::operator-(const Option& o) const
+///// ------- Operator - (par option) ------- /////
+Car Car::operator-(const Option& opt) const
 {
-	Car copie(*this);
-	copie.removeOption(o.getCode());
-	return copie;
+    Car copie(*this);
+    copie.removeOption(opt.getCode());
+    return copie;
 }
-
-//Operator - par code string
-Car Car::operator-(const std::string& code) const
+//// -------- Operator - (par code) -------- //////
+Car Car::operator-(const string& code) const
 {
-	Car copie(*this);
-	copie.removeOption(code.c_str());
-	return copie;
+    Car copie(*this);
+    copie.removeOption(code);
+    return copie;
 }
 
-// Operator comparaison
+//// -------- Operator [] ----------- /////
+Option* Car::operator[](int index) const
+{
+    if(index < 0 || index >= 5) return nullptr;
+    return options[index];
+}
+
+/// ---------- Operator < > == ------ //////
+
 bool Car::operator<(const Car& c) const
 {
-	return getPrice() < c.getPrice();
+    return getPrice() < c.getPrice();
 }
 
 bool Car::operator>(const Car& c) const
 {
-	return getPrice() > c.getPrice();
+    return getPrice() > c.getPrice();
 }
 
 bool Car::operator==(const Car& c) const
 {
-	return getPrice() == c.getPrice();
+    return getPrice() == c.getPrice();
 }
 
-//Operator []
-Option* Car::operator[](int index) const
+
+//// -------- Operator << ----------- //////
+
+std::ostream& operator<<(std::ostream& os, const Car& c)
 {
-	if(index >= 0 && index < 5)
-		return options[index];
-	else
-		return nullptr;
+    os << "Nom : " << c.name << "\n"
+       << c.model << "\n"
+       << "Options : ";
+
+    bool hasOption = false;
+    for(int i = 0; i < 5; i++)
+    {
+        if(c.options[i])
+        {
+            os << "\n  - " << *(c.options[i]);
+            hasOption = true;
+        }
+    }
+
+    if(!hasOption) os << "Aucune";
+
+    os << "\nPrix total : " << c.getPrice() << " €";
+
+    return os;
 }
 
-//Operator <<
-ostream& operator<<(ostream& s, const Car& c)
-{
-	s << ">>> Projet de voiture <<<" << endl;
-	s << "Nom : " << c.name << endl;
-	s << ">>> Model <<<" << endl;
-	s << c.model << endl;
-	s << ">>> Options : <<<<" << endl;
 
-	bool vide = true;
-	for(int i=5; i<5; i++)
-	{
-		if(c.options[i])
-		{
-			s << *(c.options[i]) << endl;
-			vide = false;
-		}	
-	}
-	if(vide) s << "Aucune option." << endl;
 
-	s << "Prix total : " << c.getPrice() << " € " << endl;
-	return s;
+
 }

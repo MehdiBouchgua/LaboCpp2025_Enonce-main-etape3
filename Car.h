@@ -36,27 +36,33 @@ public:
 	// Gestion des options
 	void addOption(const Option &options);
 	void removeOption(const string &code);
-	//affichage
-	void display() const;
 
+	// operateur
 	Car& operator=(const Car& c);
+	Car operator+(const Option& opt) const;  
+	Car operator-(const Option& opt) const;
+	Car operator-(const string& code) const;
 
-	Car operator+(const Option& o); //c + op
-	friend Car operator+(const Option& o, const Car& c); // op + c
+	// accès par indice
+	Option* operator[](int index) const;
 
-	Car operator-(const Option& o) const; // c - op
-	Car operator-(const std::string& code) const; // c - "CODE"
-
-	//Comparaisons
+	// comparaisons (sur le prix total)
 	bool operator<(const Car& c) const;
 	bool operator>(const Car& c) const;
 	bool operator==(const Car& c) const;
 
-	//Operateur []
-	Option* operator[](int index) const;
+	
 
-	//Flux
-	friend std::ostream& operator<<(std::ostream&, const Car&);
+
+	friend Car operator+(const Option& opt, const Car& c);
+	friend std::ostream& operator<<(std::ostream& os, const Car& c);
+
+
+
+
+	//affichage
+	void display() const;
+
 };
 
 }

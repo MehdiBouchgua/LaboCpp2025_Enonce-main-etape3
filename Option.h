@@ -4,7 +4,6 @@
 #define OPTION_H
 
 #include <iostream>
-#include <string>
 #include <vector>
 #include "Model.h"
 //#include "Car.h"
@@ -34,14 +33,16 @@ public:
 	string getLabel() const;
 	float getPrice() const;
 
+	//OPERATOR
+	Option& operator--();
+	Option operator--(int);
+
+	friend std::ostream& operator<<(std::ostream& os, const Option& op);
+	friend std::istream& operator>>(std::istream& is, Option& op);
+
+
 	//AFFICHAGE
 	void display() const;
-
-	Option& operator--(); //Pre decrement
-	Option operator--(int); //Post decrement
-
-	friend std::ostream& operator<<(std::ostream&, const Option&);
-	friend std::istream& operator>>(std::istream&, Option&);
 
 	
 };

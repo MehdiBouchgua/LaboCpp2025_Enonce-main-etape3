@@ -17,7 +17,7 @@ Option::Option()
 
 //// CONSTRUCTEUR D'INITIALISATION
 
-Option::Option(const string &l,const string &c, float p)
+Option::Option(const string &c,const string &l, float p)
 {
 	cout << ">>>> Option : Constructeur d'initialisation <<<<<" << endl;
 	code = c;
@@ -80,56 +80,28 @@ float Option::getPrice() const // ne s'applique pas au float mais a l'objet (THI
 	return price;
 }
 
+// ------ OPERATOR << ----------- //
+
+std::ostream& operator<<(std::ostream& os, const Option& op)
+{
+    os << "Code : " << op.getCode()
+       << " | Label : " << op.getLabel()
+       << " | Prix : " << op.getPrice() << "€";
+    return os;
+}
+
+/*std::istream& operator>>(std::istream& is, Option& op)
+{
+ 
+}*/
+
+
+
+
+
 //Méthode d'affichage
 void Option::display() const
 {
 	cout << "Code : " << code << " | Label : " << label << " | Prix : " << price << "€" << endl;
 }
 
-
-
-
-//   OPERATEUR -- (pré)
-Option& Option::operator--()
-{
-    price -= 50.0f;
-    return *this;
-}
-
-
-//   OPERATEUR -- (post)
-Option Option::operator--(int)
-{
-    Option copie(*this);
-    price -= 50.0f;
-    return copie;
-}
-
-//   OPERATEUR <<
-ostream& operator<<(ostream& s, const Option& o)
-{
-    s << "[" << o.getCode() << "] " << o.getLabel() << " (" << o.getPrice() << " €)";
-    return s;
-}
-
-
-//   OPERATEUR >>
-istream& operator>>(istream& s, Option& o)
-{
-    std::string code, label;
-    float prix;
-
-    cout << "Code : ";
-    s >> o.code;
-    s.ignore();
-    cout << "Intitule : ";
-    getline(s, o.label);
-    cout << "Prix : ";
-    s >> prix;
-
-    o.setCode(code);
-    o.setLabel(label);
-    o.setPrice(prix);
-    
-    return s;
-}

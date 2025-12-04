@@ -4,7 +4,6 @@
 #define MODEL_H            // Définit le symbole MODEL_H pour éviter les inclusions multiples (include guard)
 
 #include <iostream>        // Inclusion de la bibliothèque standard pour l’affichage (cout, cin, etc.)
-#include <string>
 using namespace std;       // Permet d’éviter de devoir écrire std::cout, std::endl, etc.
 
 /*#include "cstream"*/     // Ligne commentée, probablement inutile ou oubliée
@@ -29,6 +28,7 @@ public:                    // Partie publique : accessible à l’extérieur de 
     Model(const Model &mod); // Constructeur de copie (permet de dupliquer un objet)
     ~Model();              // Destructeur (libère la mémoire quand l’objet est détruit)
 
+
     // Setters : méthodes pour modifier les attributs privés
     void setName(const char* n);  // Modifier le nom
     void setPower(int p);         // Modifier la puissance
@@ -41,10 +41,13 @@ public:                    // Partie publique : accessible à l’extérieur de 
     Engine      getEngine() const;// Retourne le moteur
     float       getBasePrice() const; // Retourne le prix de base
 
-    void display() const;         // Affiche les infos du modèle (implémentée ailleurs)
-
+    // OPERATOR
+    Model& operator=(const Model& other);
     friend std::ostream& operator<<(std::ostream&, const Model&);
-    friend std::istream& operator>>(std::istream&, Model&);
+    friend std::istream& operator>>(std::istream& is, Model& m);
+
+
+    void display() const;         // Affiche les infos du modèle (implémentée ailleurs)
 };
 
 }
