@@ -55,7 +55,7 @@ public:
 
 
 	friend Car operator+(const Option& opt, const Car& c);
-	friend std::ostream& operator<<(std::ostream& os, const Car& c);
+	friend ostream& operator<<(ostream& os, const Car& c);
 
 
 

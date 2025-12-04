@@ -43,8 +43,8 @@ public:                    // Partie publique : accessible à l’extérieur de 
 
     // OPERATOR
     Model& operator=(const Model& other);
-    friend std::ostream& operator<<(std::ostream&, const Model&);
-    friend std::istream& operator>>(std::istream& is, Model& m);
+    friend ostream& operator<<(ostream&, const Model&);
+    friend istream& operator>>(istream& is, Model& m);
 
 
     void display() const;         // Affiche les infos du modèle (implémentée ailleurs)

@@ -1,9 +1,11 @@
 /*Model.cpp*/                      
 #include "Model.h"                 // Inclusion du fichier d'en-tête de la classe
-#include <string.h>                // Fonctions C pour la gestion de chaînes (strlen, strcpy)
+#include <string.h>               // Fonctions C pour la gestion de chaînes (strlen, strcpy)
+#include <iostream>
 
 using namespace std;
-using namespace carconfig;
+namespace carconfig{
+
 /* ---------- CONSTRUCTEUR--------------- */
 
 // Constructeur par défaut
@@ -151,7 +153,7 @@ void Model :: display() const
 
 
 // Operator << 
-std::ostream& operator<<(std::ostream& os, const Model& m)
+ostream& operator<<(ostream& os, const Model& m)
 {
     os << "Model: " << (m.getName() ? m.getName() : "pas de nom")
        << " (" << m.getPower() << " Ch, ";
@@ -169,7 +171,7 @@ std::ostream& operator<<(std::ostream& os, const Model& m)
 }
 
 // Operator >>
-std::istream& operator>>(std::istream& is, Model& m)
+istream& operator>>(istream& is, Model& m)
 {
     char buffer[200];
     int power;
@@ -196,3 +198,4 @@ std::istream& operator>>(std::istream& is, Model& m)
     return is;
 }
 
+}

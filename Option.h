@@ -6,6 +6,7 @@
 #include <iostream>
 #include <vector>
 #include "Model.h"
+
 //#include "Car.h"
 
 using namespace std;
@@ -37,9 +38,10 @@ public:
 	Option& operator--();
 	Option operator--(int);
 
-	friend std::ostream& operator<<(std::ostream& os, const Option& op);
-	friend std::istream& operator>>(std::istream& is, Option& op);
 
+	friend istream& operator>>(istream& is, Option&);
+	friend ostream& operator<<(ostream& os, const Option&);
+	
 
 	//AFFICHAGE
 	void display() const;

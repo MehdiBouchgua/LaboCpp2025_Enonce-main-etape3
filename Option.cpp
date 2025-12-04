@@ -3,9 +3,11 @@
 
 #include "Option.h"
 #include <iostream>
+#include <string.h>
 
 using namespace	std;
-using namespace carconfig;
+namespace carconfig{
+
 //// CONSTRUCTEUR PAR DEFAUT
 Option::Option()
 {
@@ -79,10 +81,28 @@ float Option::getPrice() const // ne s'applique pas au float mais a l'objet (THI
 {
 	return price;
 }
+// ---------- OPERATOR --()  ---------- /////
+Option& Option::operator--()
+{
+	price -= 1;
+	return *this;
+}
+
+Option Option::operator--(int)
+{
+	Option tmp = *this;
+	price -= 1;
+	return tmp;
+}
+
+
+
+
+
 
 // ------ OPERATOR << ----------- //
 
-std::ostream& operator<<(std::ostream& os, const Option& op)
+ostream& operator<<(ostream& os, const Option& op)
 {
     os << "Code : " << op.getCode()
        << " | Label : " << op.getLabel()
@@ -90,10 +110,27 @@ std::ostream& operator<<(std::ostream& os, const Option& op)
     return os;
 }
 
-/*std::istream& operator>>(std::istream& is, Option& op)
+istream& operator>>(istream& is, Option& op)
 {
- 
-}*/
+    cout << "Code : ";
+    string c;
+    is >> c;
+    op.setCode(c);
+
+    is.ignore(); // mange le \n restant
+
+    cout << "Label : ";
+    string l;
+    getline(is, l);
+    op.setLabel(l);
+
+    cout << "Prix : ";
+    float p;
+    is >> p;
+    op.setPrice(p);
+
+    return is;
+}
 
 
 
@@ -105,3 +142,4 @@ void Option::display() const
 	cout << "Code : " << code << " | Label : " << label << " | Prix : " << price << "€" << endl;
 }
 
+}
