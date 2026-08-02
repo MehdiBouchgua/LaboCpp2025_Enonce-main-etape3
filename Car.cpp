@@ -251,7 +251,7 @@ bool Car::operator==(const Car& c) const
 
 //// -------- Operator << ----------- //////
 
-std::ostream& operator<<(std::ostream& os, const Car& c)
+ostream& operator<<(ostream& os, const Car& c)
 {
     os << "Nom : " << c.name << "\n"
        << c.model << "\n"
