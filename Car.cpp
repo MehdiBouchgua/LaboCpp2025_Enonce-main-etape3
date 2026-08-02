@@ -12,8 +12,7 @@ namespace carconfig{
 
 Car::Car() {
 	cout << ">>> Car = constructeur par defaut" << endl;
-	name = "Projet_sans_nom"; //
-	setModel(model); // assignation de ce modele a la voiture a l'aide du setter
+	name = "Projet_sans_nom";
 	for(int i=0;i<5;i++)
 	{
 		options[i] = nullptr;

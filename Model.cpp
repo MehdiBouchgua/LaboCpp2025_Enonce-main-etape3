@@ -3,7 +3,7 @@
 #include <string.h>                // Fonctions C pour la gestion de chaînes (strlen, strcpy)
 
 using namespace std;
-using namespace carconfig;
+namespace carconfig{
 /* ---------- CONSTRUCTEUR--------------- */
 
 // Constructeur par défaut
@@ -194,5 +194,7 @@ std::istream& operator>>(std::istream& is, Model& m)
     m.setBasePrice(price);
 
     return is;
+}
+
 }
 

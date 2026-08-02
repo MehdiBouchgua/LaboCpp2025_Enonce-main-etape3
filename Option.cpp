@@ -5,7 +5,8 @@
 #include <iostream>
 
 using namespace	std;
-using namespace carconfig;
+namespace carconfig{
+
 //// CONSTRUCTEUR PAR DEFAUT
 Option::Option()
 {
@@ -95,6 +96,48 @@ std::ostream& operator<<(std::ostream& os, const Option& op)
  
 }*/
 
+/*std::ostream& operator<<(std::ostream& os, const Option& op)
+{
+	os << ""
+}*/
+
+Option& Option::operator--()
+{
+	float nouveauPrix = getPrice() - 50;
+	setPrice(nouveauPrix);
+	return *this;
+
+}
+
+Option Option::operator--(int)
+{
+	Option copie(*this);
+	--*this;
+	return copie;
+}
+
+std::istream& operator>>(std::istream& is, Option& op)
+{
+	string c,l;
+	float p;
+
+	cout << "Code : ";
+	is >> c;
+
+	cout << "Label : ";
+	is.ignore();
+	std::getline(is, l);
+
+	cout << "Prix : ";
+	is >> p;
+
+	op.setCode(c);
+	op.setLabel(l);
+	op.setPrice(p);
+
+	return is;
+}
+
 
 
 
@@ -105,3 +148,4 @@ void Option::display() const
 	cout << "Code : " << code << " | Label : " << label << " | Prix : " << price << "€" << endl;
 }
 
+}
